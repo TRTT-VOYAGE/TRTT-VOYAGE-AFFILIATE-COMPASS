@@ -14,7 +14,7 @@ Affiliate Compass is designed to complement affiliate-provider dashboards—not 
 
 ## Operating guide
 
-See the [Affiliate Operations Playbook](docs/AFFILIATE-OPERATIONS-PLAYBOOK.md) for the proposed record model, link lifecycle, measurement rules, editorial checks, privacy safeguards, and operational checklist.
+See the [Affiliate Operations Playbook](docs/AFFILIATE-OPERATIONS-PLAYBOOK.md) for the proposed record model, link lifecycle, measurement rules, editorial checks, privacy safeguards, and operational checklist. The [metric snapshot JSON Schema](schemas/metric-snapshot.schema.json) defines the proposed provenance-aware metric payload.
 
 ## Current implementation status
 
