@@ -1,5 +1,22 @@
 # TRTT Voyage Affiliate Compass
 
+## 👑 DIAMOND KING ASSISTANT — AI COLLABORATOR
+
+<div align="center">
+
+**DIAMOND KING ASSISTANT**
+
+AI collaborator for TRTT VOYAGE, working under **ABU TAHER — Human Owner**.
+
+Supports repository research, planning, documentation, implementation assistance, and evidence review within Owner-authorized scope. The human Owner retains final authority; the assistant does not claim human identity, self-approve, merge, or bypass repository rules, required reviews, or security controls.
+
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
+[Collaboration charter and working boundaries](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/637)
+
+</div>
+
+
 A TRTT-owned planning and operations workspace for organizing affiliate partners, tracked links, campaigns, content placements, and provider-reported performance observations.
 
 Affiliate Compass is designed to complement affiliate-provider dashboards—not to replace them or claim provider functionality that has not been implemented.
