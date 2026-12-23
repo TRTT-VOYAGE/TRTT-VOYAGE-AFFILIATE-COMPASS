@@ -8,7 +8,7 @@ spider_web:
   control_plane: "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
   fleet_registry_pr: 603
   discovery_status: "REPOSITORY_SEARCH_VERIFIED"
-  node_manifest_status: "PROPOSED_IN_THIS_PULL_REQUEST"
+  node_manifest_status: "MOTHER_PR_OPEN_METADATA_ONLY"
   technical_edge_status: "NOT_RUNTIME_TESTED"
 repository_purpose: "TRTT-owned planning and operations workspace for organizing affiliate partners, tracked links, campaigns, content placements, and provider-reported performance observations; it complements rather than replaces provider dashboards."
 operating_contract:
@@ -20,5 +20,5 @@ operating_contract:
   preserve_repository_ownership_and_release_process: true
 validation:
   metadata_source: "repository README reviewed for this change"
-  workflow_status: "PENDING"
-  integration_status: "NOT_YET_MERGED_OR_RUNTIME_TESTED"
+  workflow_status: "NOT_VERIFIED_IN_MOTHER_PR_AUDIT"
+  integration_status: "METADATA_ONLY_RUNTIME_NOT_TESTED"
