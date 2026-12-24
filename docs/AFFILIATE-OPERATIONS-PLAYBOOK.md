@@ -75,6 +75,10 @@ Before a placement goes live, verify:
 - [ ] No secrets or personal data are present in the record.
 - [ ] Retired links remain traceable and are no longer used in new content.
 
+## Machine-readable metric contract
+
+The proposed metric snapshot fields are constrained by [`schemas/metric-snapshot.schema.json`](../schemas/metric-snapshot.schema.json). The schema requires provenance, measurement period, unit, and capture timestamp; it rejects undeclared fields and keeps provider observations distinct from analytics-platform observations. Currency is required for commission and paid-earnings snapshots. This is a data contract only; it does not create storage, validate live provider responses, or establish an integration.
+
 ## Implementation status
 
 This repository currently contains governance and planning documentation. The playbook above is a proposed operating specification, not evidence that a database, provider integration, analytics pipeline, or user interface exists. Implement those capabilities only through separately scoped, tested pull requests.

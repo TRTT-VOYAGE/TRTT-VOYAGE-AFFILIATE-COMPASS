@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS/blob/main/schemas/metric-snapshot.schema.json",
+  "title": "TRTT Voyage Affiliate Metric Snapshot",
+  "description": "Provider-reported or analytics-observed metric snapshot with explicit provenance. This contract does not imply a live integration.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "snapshot_id",
+    "partner_id",
+    "period_start",
+    "period_end",
+    "metric_name",
+    "metric_value",
+    "unit",
+    "source",
+    "captured_at"
+  ],
+  "properties": {
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "partner_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "period_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "metric_name": {
+      "type": "string",
+      "enum": [
+        "clicks",
+        "outbound_sessions",
+        "bookings",
+        "confirmed_transactions",
+        "commissions",
+        "paid_earnings"
+      ]
+    },
+    "metric_value": {
+      "type": "number",
+      "minimum": 0
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "count",
+        "EUR",
+        "USD",
+        "GBP",
+        "other"
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "kind"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "affiliate_provider",
+            "analytics_platform",
+            "manual_observation"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "maxLength": 512
+        }
+      }
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "attribution_window": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "count"
+          }
+        },
+        "required": [
+          "unit"
+        ]
+      },
+      "then": {
+        "properties": {
+          "metric_name": {
+            "enum": [
+              "clicks",
+              "outbound_sessions",
+              "bookings",
+              "confirmed_transactions"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metric_name": {
+            "enum": [
+              "commissions",
+              "paid_earnings"
+            ]
+          }
+        },
+        "required": [
+          "metric_name"
+        ]
+      },
+      "then": {
+        "required": [
+          "currency"
+        ],
+        "properties": {
+          "unit": {
+            "enum": [
+              "EUR",
+              "USD",
+              "GBP",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metric_name": {
+            "enum": [
+              "clicks",
+              "outbound_sessions",
+              "bookings",
+              "confirmed_transactions"
+            ]
+          }
+        },
+        "required": [
+          "metric_name"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "const": "count"
+          }
+        }
+      }
+    }
+  ],
+  "$comment": "Missing observations must be omitted or represented outside this schema as unavailable; never convert missing values to zero. Do not include personal data, credentials, or user-level identifiers."
+}
