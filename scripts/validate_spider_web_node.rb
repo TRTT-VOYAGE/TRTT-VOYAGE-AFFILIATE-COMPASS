@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 require "yaml"
+require "uri"
 
 path = ARGV.fetch(0, ".github/TRTT-SPIDER-WEB-NODE.yml")
 abort "FAIL: manifest not found: #{path}" unless File.file?(path)
@@ -29,7 +30,12 @@ spider = require_value(data, "spider_web")
 abort "FAIL: spider_web must be a mapping" unless spider.is_a?(Hash)
 require_value(spider, "role")
 control_plane = require_value(spider, "control_plane")
-abort "FAIL: control_plane must be HTTPS" unless control_plane.start_with?("https://")
+begin
+  parsed_control_plane = URI.parse(control_plane)
+rescue URI::InvalidURIError
+  abort "FAIL: control_plane must be a valid HTTPS URL with a host"
+end
+abort "FAIL: control_plane must be a valid HTTPS URL with a host and no embedded credentials" unless parsed_control_plane.is_a?(URI::HTTPS) && parsed_control_plane.host && parsed_control_plane.userinfo.nil?
 abort "FAIL: fleet_registry_pr must be a positive integer" unless spider["fleet_registry_pr"].is_a?(Integer) && spider["fleet_registry_pr"].positive?
 %w[discovery_status node_manifest_status technical_edge_status].each { |key| require_value(spider, key) }
 contract = require_value(data, "operating_contract")
